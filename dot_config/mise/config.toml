@@ -1,5 +1,5 @@
 [tools]
 node = "24.22.1"
-pnpm = "latest"
-python = "latest"
-ruby = "latest"
+pnpm = "12.8.1"
+python = "3.14.7"
+ruby = "4.0.7"
