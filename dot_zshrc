@@ -1,0 +1,85 @@
+# ---------------------------------------------------------------------
+# Environment
+# ---------------------------------------------------------------------
+
+export EDITOR=vim
+export VISUAL=vim
+
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+
+typeset -U path PATH
+path=("$HOME/.local/bin" $path)
+
+# ---------------------------------------------------------------------
+# Zinit
+# ---------------------------------------------------------------------
+
+ZINIT_HOME="$XDG_DATA_HOME/zinit/zinit.git"
+
+if [[ -r "$ZINIT_HOME/zinit.zsh" ]]; then
+    source "$ZINIT_HOME/zinit.zsh"
+
+    zinit snippet OMZL::completion.zsh
+    zinit snippet OMZL::history.zsh
+
+    zinit light zsh-users/zsh-completions
+    zinit light zsh-users/zsh-autosuggestions
+fi
+
+# ---------------------------------------------------------------------
+# Completion
+# ---------------------------------------------------------------------
+
+autoload -Uz compinit
+compinit
+
+if (( $+functions[zinit] )); then
+    zinit cdreplay -q
+fi
+
+# ---------------------------------------------------------------------
+# Runtime management
+# ---------------------------------------------------------------------
+
+if (( $+commands[mise] )); then
+    eval "$(mise activate zsh)"
+fi
+
+# ---------------------------------------------------------------------
+# Interactive tools
+# ---------------------------------------------------------------------
+
+if (( $+commands[fzf] )); then
+    source <(fzf --zsh)
+fi
+
+if (( $+commands[zoxide] )); then
+    eval "$(zoxide init zsh)"
+fi
+
+# ---------------------------------------------------------------------
+# Machine-specific configuration
+# ---------------------------------------------------------------------
+
+if [[ -r "$XDG_CONFIG_HOME/zsh/local.zsh" ]]; then
+    source "$XDG_CONFIG_HOME/zsh/local.zsh"
+fi
+
+# ---------------------------------------------------------------------
+# Prompt
+# ---------------------------------------------------------------------
+
+if (( $+commands[starship] )); then
+    eval "$(starship init zsh)"
+fi
+
+# ---------------------------------------------------------------------
+# Syntax highlighting
+# ---------------------------------------------------------------------
+
+if (( $+functions[zinit] )); then
+    zinit light zsh-users/zsh-syntax-highlighting
+fi
+
